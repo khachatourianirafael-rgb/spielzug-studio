@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
 import {lies,schreibe,grund,erlaubt,pruefe,repariere,neuer,fuerMatch,zoneVon,platz,ZONEN,ARTEN,vollstaendig} from '../src/regeln.js';
-import {pdfAus} from '../src/blatt.js';
+import {pdfAus,beschreibe} from '../src/blatt.js';
 import {Match} from '../src/play.js';import {Zeit,ZEITLUPE} from '../src/zeit.js';import {kamera,FAHRTEN} from '../src/kamera.js';import {wege} from '../src/tisch2d.js';
 const FIG=JSON.parse(fs.readFileSync(new URL('../assets/figuren.json',import.meta.url)));
 const TXT='A: Aufschlag kurz US in RH\nB: Schupf lang in VH\nA: VH-Topspin diagonal\nB: Block parallel\nA: Topspin in Mitte';
@@ -32,3 +32,4 @@ test('2D-Wege',()=>{const W=wege(lies(TXT).liste);assert.equal(W.length,5);asser
 test('Nur wohin: der Schlag kommt automatisch',()=>{const r=lies('rh rh vh rh mitte');assert.deepEqual(r.fehler,[]);assert.deepEqual(r.liste.map(s=>s.art),['Aufschlag','Block','Topspin','Block','Topspin']);assert.deepEqual(r.liste.map(s=>s.ziel),['RH','RH','VH','RH','Mitte'])});
 test('Englische Eingabe',()=>{const r=lies('A: serve short backspin to BH\nB: BH push long to FH\nA: FH topspin cross-court');assert.deepEqual(r.fehler,[]);assert.deepEqual(r.liste.map(s=>s.art),['Aufschlag','Schupf','Topspin']);assert.equal(r.liste[0].schnitt,'US')});
 test('PDF hat eine Seite je Bild',async()=>{const b={daten:new Uint8Array([255,216,255,217]),breite:1,hoehe:1};const x=await pdfAus([b,b]).text();assert.ok(x.startsWith('%PDF-')&&x.includes('/Count 2'))});
+test('Text unter dem Tisch: wer, was, wohin',()=>{const d=beschreibe(lies('A: Aufschlag kurz US in RH\nB: Schupf lang in VH\nA: VH-Topspin in RH').liste);assert.deepEqual(d.map(e=>e.wer+': '+e.text),['A: Kurzer Aufschlag mit Unterschnitt in die RH','B: RH-Schupf lang in die VH','A: VH-Topspin in die RH'])});

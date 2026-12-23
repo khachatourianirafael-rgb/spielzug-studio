@@ -1,6 +1,6 @@
 # Table Tennis Drills
 
-Tischtennis-Übungen und Trainingspläne im Browser erstellen: Ballwechsel eingeben, in 3D ansehen, als Übungsblatt (PDF) oder Video (MP4) herunterladen. Ohne Server, ohne Anmeldung, alles bleibt auf dem eigenen Gerät. Oberfläche auf **Deutsch und Englisch**.
+Tischtennis-Übungen und Trainingspläne im Browser erstellen: Ballwechsel eingeben, in 3D ansehen, als Übungsblatt (PDF) oder Video (MP4) herunterladen. Ohne Server, ohne Anmeldung, alles bleibt auf dem eigenen Gerät. Startet auf **Englisch**, in der App auf **Deutsch** umschaltbar.
 
 [English version](README.md)
 
@@ -27,7 +27,7 @@ Tasten: `R` `M` `V` RH, Mitte, VH · `A` Aufschlag, `T` Topspin, `K` Konter, `B`
 
 ## Übungsblatt und Trainingsplan
 
-- Zu jeder Übung entsteht automatisch ein Blatt: Beschreibung für Spieler A und B und Tischbilder mit je zwei Schlägen
+- Zu jeder Übung entsteht automatisch ein Blatt: Tischbilder mit je zwei Schlägen, direkt darunter was Spieler A und Spieler B machen
 - Mehrere Übungen zu einem Plan sammeln, Aufwärmen oder freie Teile dazu, Minuten eintragen, Reihenfolge ändern
 - Als PDF (A4) herunterladen
 

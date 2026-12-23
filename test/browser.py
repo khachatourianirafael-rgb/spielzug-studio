@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 U,O=sys.argv[1],sys.argv[2]
 START=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']
 def auf(b,F,**k):
-    g=b.new_page(reduced_motion='reduce',**{'locale':'de-DE',**k});g.on('pageerror',lambda e:F.append(str(e)));g.on('console',lambda m:F.append(m.text) if m.type=='error' else None)
+    g=b.new_page(reduced_motion='reduce',**{'locale':'de-DE',**k});g.add_init_script("if(!localStorage.getItem('sprache'))localStorage.setItem('sprache','de')");g.on('pageerror',lambda e:F.append(str(e)));g.on('console',lambda m:F.append(m.text) if m.type=='error' else None)
     g.goto(U);g.wait_for_function('window.studio',timeout=60000);g.wait_for_timeout(600);return g
 with sync_playwright() as p:
     b=p.chromium.launch(args=START);F=[];g=auf(b,F,viewport={'width':1440,'height':900},accept_downloads=True)
@@ -79,4 +79,5 @@ with sync_playwright() as p:
     g.locator('#sprache').select_option('de');ok('zurück auf Deutsch',g.inner_text('#neu')=='Neu')
     h=auf(b,F,viewport={'width':390,'height':844},device_scale_factor=2,has_touch=True,is_mobile=True);h.screenshot(path=O+'/handy.png',full_page=True)
     ok('Handy ohne Querscrollen',h.evaluate('document.documentElement.scrollWidth<=390'));h.locator('#uebung').screenshot(path=O+'/handy_blatt.png')
+    n=b.new_page(locale='de-DE');n.goto(U);n.wait_for_selector('#art button');ok('Neue Besucher sehen Englisch',n.inner_text('#neu')=='New' and n.inner_text('#pdf')=='Download PDF');n.close()
     print('Fehler:',F);b.close();sys.exit(bool(F))

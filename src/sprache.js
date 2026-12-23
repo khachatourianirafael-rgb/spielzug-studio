@@ -5,7 +5,7 @@ export const t=(de,en)=>SPRACHE==='en'?en:de;
 export const zahl=(x,n=1)=>x.toFixed(n).replace('.',t(',','.'));
 export function startSprache(){
   try{const g=localStorage.getItem('sprache');if(g==='de'||g==='en')return g}catch{}
-  return (navigator.language||'de').toLowerCase().startsWith('de')?'de':'en';
+  return 'en'; // Start auf Englisch, Deutsch ist in der App wählbar
 }
 export const artName=a=>t(a,{Aufschlag:'Serve',Topspin:'Topspin',Konter:'Drive',Block:'Block',Schupf:'Push',Flip:'Flick'}[a]);
 export const seitenName=z=>t(z,{VH:'FH',RH:'BH',Mitte:'Middle'}[z]);

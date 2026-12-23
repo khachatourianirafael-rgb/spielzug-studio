@@ -1,6 +1,6 @@
 # Table Tennis Drills
 
-Build table tennis drills and training plans in the browser: enter a rally, watch it in 3D, and download it as a PDF sheet or an MP4 video. No server, no sign-up, everything stays on your device. Interface in **English and German**.
+Build table tennis drills and training plans in the browser: enter a rally, watch it in 3D, and download it as a PDF sheet or an MP4 video. No server, no sign-up, everything stays on your device. Starts in **English**, switch to **German** in the app.
 
 [Deutsche Version](README.de.md)
 
@@ -27,7 +27,7 @@ Keys in the English interface: `1` `2` `3` backhand, middle, forehand · `S` ser
 
 ## Drill sheets and training plans
 
-- Every drill gets a sheet automatically: a description for player A and player B and table diagrams, two strokes per table
+- Every drill gets a sheet automatically: table diagrams with two strokes each, and right below each table what player A and player B do
 - Collect several drills into a plan, add a warm-up or other free parts, set minutes, reorder
 - Download as PDF (A4)
 
