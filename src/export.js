@@ -1,5 +1,6 @@
 // Video Bild für Bild rechnen und als MP4 speichern. Läuft ganz im Browser.
 import {Muxer,ArrayBufferTarget} from '../vendor/mp4-muxer.mjs';
+import {t} from './sprache.js';
 export async function codec(w,h,fps,rate){
   if(!('VideoEncoder' in window))return null;
   for(const [c,m] of [['avc1.640033','avc'],['avc1.4d0033','avc'],['avc1.42003e','avc'],['vp09.00.51.08','vp9'],['av01.0.12M.08','av1']]){
@@ -9,7 +10,7 @@ export async function codec(w,h,fps,rate){
 }
 export async function exportiere({breite,hoehe,fps,dauer,bild,fortschritt,abbruch}){
   const rate=Math.round(breite*hoehe*fps*.14),c=await codec(breite,hoehe,fps,rate);
-  if(!c)throw new Error('Dieser Browser kann keine Videos speichern. Bitte Chrome, Edge oder ein aktuelles Safari nehmen.');
+  if(!c)throw new Error(t('Dieser Browser kann keine Videos speichern. Bitte Chrome, Edge oder ein aktuelles Safari nehmen.','This browser cannot save videos. Please use Chrome, Edge or a recent Safari.'));
   const muxer=new Muxer({target:new ArrayBufferTarget(),video:{codec:c.m,width:breite,height:hoehe,frameRate:fps},fastStart:'in-memory'});
   let fehler=null;const enc=new VideoEncoder({output:(k,m)=>muxer.addVideoChunk(k,m),error:e=>fehler=e});enc.configure(c.cfg);
   const n=Math.max(1,Math.round(dauer*fps));

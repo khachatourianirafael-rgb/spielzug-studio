@@ -1,4 +1,4 @@
-name: Testen und veröffentlichen
+name: Test and deploy
 on:
   push:
     branches: [main]

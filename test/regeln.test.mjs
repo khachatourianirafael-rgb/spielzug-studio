@@ -1,5 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
 import {lies,schreibe,grund,erlaubt,pruefe,repariere,neuer,fuerMatch,zoneVon,platz,ZONEN,ARTEN,vollstaendig} from '../src/regeln.js';
+import {pdfAus} from '../src/blatt.js';
 import {Match} from '../src/play.js';import {Zeit,ZEITLUPE} from '../src/zeit.js';import {kamera,FAHRTEN} from '../src/kamera.js';import {wege} from '../src/tisch2d.js';
 const FIG=JSON.parse(fs.readFileSync(new URL('../assets/figuren.json',import.meta.url)));
 const TXT='A: Aufschlag kurz US in RH\nB: Schupf lang in VH\nA: VH-Topspin diagonal\nB: Block parallel\nA: Topspin in Mitte';
@@ -27,3 +28,7 @@ test('Kamera: ruhig, nie im Tisch, nie unter dem Boden',()=>{const m=new Match(F
     for(let v=0;v<zeit.dauer;v+=1/60){const k=kamera(f,{v,T:zeit.zuT(v),zeit,match:m,format});if(!k)continue;const [x,y,z]=k.pos;assert.ok(k.pos.every(Number.isFinite));assert.ok(y>.3);assert.ok(!(Math.abs(x)<.85&&Math.abs(z)<1.45&&y<1));
       if(p&&a!=='aus'){const d=Math.hypot(x-p[0],y-p[1],z-p[2])*60;assert.ok(d<(format<1?14:12),`${f}/${a}/${format.toFixed(2)}: ${d.toFixed(1)} m/s`)}p=k.pos}}});
 test('2D-Wege',()=>{const W=wege(lies(TXT).liste);assert.equal(W.length,5);assert.ok(W[0].P.length>20);assert.equal(W[2].P.length,2)});
+
+test('Nur wohin: der Schlag kommt automatisch',()=>{const r=lies('rh rh vh rh mitte');assert.deepEqual(r.fehler,[]);assert.deepEqual(r.liste.map(s=>s.art),['Aufschlag','Block','Topspin','Block','Topspin']);assert.deepEqual(r.liste.map(s=>s.ziel),['RH','RH','VH','RH','Mitte'])});
+test('Englische Eingabe',()=>{const r=lies('A: serve short backspin to BH\nB: BH push long to FH\nA: FH topspin cross-court');assert.deepEqual(r.fehler,[]);assert.deepEqual(r.liste.map(s=>s.art),['Aufschlag','Schupf','Topspin']);assert.equal(r.liste[0].schnitt,'US')});
+test('PDF hat eine Seite je Bild',async()=>{const b={daten:new Uint8Array([255,216,255,217]),breite:1,hoehe:1};const x=await pdfAus([b,b]).text();assert.ok(x.startsWith('%PDF-')&&x.includes('/Count 2'))});

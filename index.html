@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Spielzug-Studio</title><meta name="description" content="Tischtennis-Ballwechsel zusammenstellen, als 3D-Animation ansehen und als Video speichern.">
+<title>Table Tennis Drills</title><meta name="description" content="Table tennis drills and training plans: enter rallies, watch them in 3D, export PDF and video. Tischtennis-Übungen und Trainingspläne erstellen.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%232b7257'/><circle cx='16' cy='16' r='7' fill='white'/></svg>">
 <style>
 @font-face{font-family:Barlow;font-weight:400;src:url(assets/fonts/barlow-latin-400-normal.woff2)}
@@ -8,14 +8,14 @@
 @font-face{font-family:'Barlow Semi Condensed';font-weight:600;src:url(assets/fonts/barlow-semi-condensed-latin-600-normal.woff2)}
 :root{--papier:#eceee9;--flaeche:#fff;--tinte:#17211c;--leise:#5d6a63;--linie:#c9d0ca;--tisch:#2b7257;--tief:#143c2e;--a:#1a4fb4;--b:#23262e;--ball:#ffc72c;--rot:#b3261e;color-scheme:light}
 *{box-sizing:border-box}[hidden]{display:none!important}
-html,body{height:100%}body{margin:0;background:var(--papier);color:var(--tinte);font:400 16px/1.4 Barlow,system-ui,sans-serif;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 364px;grid-template-areas:"kopf kopf" "bild seite" "graph graph"}
+body{margin:0;background:var(--papier);color:var(--tinte);font:400 16px/1.4 Barlow,system-ui,sans-serif}#app{height:100vh;height:100dvh;min-height:620px;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 364px;grid-template-areas:"kopf kopf" "bild seite" "graph graph"}
 button,select,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:1px solid var(--linie);border-radius:2px;padding:8px 12px}
 button:disabled{color:#9aa49e;cursor:not-allowed}
 :focus-visible{outline:2px solid var(--tisch);outline-offset:2px}
 .haupt{background:var(--tisch);border-color:var(--tisch);color:#fff;font-weight:600}
 #kopf{grid-area:kopf;display:flex;align-items:center;gap:6px 18px;padding:10px 18px;background:var(--tief);color:#fff;flex-wrap:wrap}
-#kopf h1{margin:0 auto 0 0;font:600 23px/1 'Barlow Semi Condensed',sans-serif}
+#kopf select{background:#0f3024;color:#fff;border:1px solid #6d9a86;border-radius:2px;padding:7px 8px}#kopf h1{margin:0 auto 0 0;font:600 23px/1 'Barlow Semi Condensed',sans-serif}
 #kopf button,#kopf label.datei{border:0;color:#fff;padding:7px 0;text-decoration:underline;text-decoration-color:#6d9a86;text-underline-offset:4px;cursor:pointer}
 #kopf #export{background:var(--ball);color:var(--tinte);text-decoration:none;font-weight:600;padding:9px 16px}
 #bildfeld{grid-area:bild;display:grid;grid-template-rows:minmax(0,1fr) auto;min-width:0;min-height:0;background:#0f1512}
@@ -59,12 +59,22 @@ kbd{font:600 12px/1 Barlow,sans-serif;margin-left:6px;opacity:.65}#hilfe{border:
 dialog{border:0;border-radius:3px;padding:22px 26px;max-width:440px;width:calc(100% - 32px);color:var(--tinte)}dialog::backdrop{background:rgba(12,24,18,.6)}dialog h2{font:600 24px/1.1 'Barlow Semi Condensed',sans-serif;margin:0 0 12px}
 progress{width:100%;height:10px;accent-color:var(--tisch)}
 #art button{padding:7px 9px}.fuss button{white-space:nowrap}
-@media (max-width:900px){html,body{height:auto}body{display:flex;flex-direction:column}#kopf{padding:8px 14px;gap:4px 16px}#kopf h1{width:100%;margin:0}#kopf select{max-width:150px}
+@media (max-width:900px){#app{height:auto;min-height:0;display:flex;flex-direction:column}#kopf select{padding:6px}#kopf{padding:8px 14px;gap:4px 16px}#kopf h1{width:100%;margin:0}#kopf select{max-width:150px}
 #bildfeld{order:1;position:sticky;top:0;z-index:5}#rahmen{height:min(58vh,calc(100vw*var(--hoch,.5625)))}#spieler{padding:4px 12px;gap:10px}#spieler button{min-width:78px;min-height:40px}
 #graph{order:2;grid-template-columns:40px minmax(0,1fr)}#seite{order:3;border:0;overflow:visible}#eingabe{grid-column:1/-1}#etitel{width:100%}#eingabe .wahl button{padding:9px 11px}#texte{grid-column:1/-1;grid-row:auto;width:auto;border:0;border-top:1px solid var(--linie);height:210px}}
+#uebung{display:grid;grid-template-columns:minmax(280px,420px) minmax(0,1fr);gap:28px;padding:22px;border-top:3px solid var(--tief);align-items:start;background:var(--flaeche)}
+#uebung h2{font:600 22px/1.2 'Barlow Semi Condensed',sans-serif;margin:0 0 10px}#uebung h2~h2{margin-top:22px}
+.zeile{display:block;margin:0 0 10px}.zeile span{display:block;color:var(--leise);font-size:14px}
+#uebung input,#uebung textarea{width:100%;padding:7px 9px;border:1px solid var(--linie);border-radius:2px;background:#fff}#uebung textarea{resize:vertical}
+#pleer{color:var(--leise)}#pliste{list-style:none;margin:0 0 12px;padding:0}#pliste li{border-top:1px solid var(--linie);padding:10px 0;display:grid;gap:8px}
+.pkopf{display:flex;gap:8px;align-items:center}.pkopf>b,.pkopf>input:not(.min){flex:1;min-width:0}#uebung .pkopf input.min{width:76px}.pknopf,.knoepfe{display:flex;gap:8px;flex-wrap:wrap}
+.ukopf{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}#uwas button[aria-pressed=true]{background:var(--tief)}
+#useiten{display:grid;gap:16px;background:var(--papier);padding:16px;justify-items:center}#useiten canvas{width:100%;max-width:640px;height:auto;box-shadow:0 1px 6px rgba(0,0,0,.18)}
+@media (max-width:900px){#uebung{grid-template-columns:minmax(0,1fr);padding:14px}#useiten{padding:8px}}
 @media (hover:none){kbd,#hilfe{display:none}}.knoten.offen{border-style:dashed}#plus.dran{border-color:#b98a00;background:#fff3cf;color:var(--tinte)}
 </style></head><body>
-<header id="kopf"><h1>Spielzug-Studio</h1><button id="neu">Neu</button><select id="beispiel" aria-label="Beispiel laden" style="background:#0f3024;color:#fff;border:1px solid #6d9a86;border-radius:2px;padding:7px 8px"></select><button id="speichern">Datei speichern</button><label class="datei">Datei öffnen<input type="file" id="oeffnen" accept=".json" hidden></label><button id="link">Link kopieren</button><button id="export">Video speichern</button></header>
+<div id="app">
+<header id="kopf"><h1>Table Tennis Drills</h1><select id="sprache" aria-label="Sprache / Language"><option value="de">Deutsch</option><option value="en">English</option></select><button id="zumplan">Trainingsplan</button><button id="neu">Neu</button><select id="beispiel" aria-label="Beispiel laden"></select><button id="speichern">Datei speichern</button><label class="datei">Datei öffnen<input type="file" id="oeffnen" accept=".json" hidden></label><button id="link">Link kopieren</button><button id="export">Video speichern</button></header>
 <section id="bildfeld"><div id="rahmen"><span id="laden">Halle wird aufgebaut …</span></div>
 <div id="spieler"><button id="play">Abspielen</button><div id="leiste" role="slider" tabindex="0" aria-label="Stelle im Video" aria-valuemin="0"></div><span id="uhr">0,0 s</span></div></section>
 <aside id="seite">
@@ -75,11 +85,8 @@ progress{width:100%;height:10px;accent-color:var(--tisch)}
  <div class="feld" id="flaenge"><span>Länge</span><div class="wahl" id="laenge"></div></div>
  <div class="feld" id="fschnitt"><span>Schnitt</span><div class="wahl" id="schnitt"></div></div>
  <div id="ziel"><canvas width="294" height="494"></canvas><div><p>Ziel: Zone wählen oder den Punkt auf dem Tisch verschieben.</p><div class="wahl" id="zone"></div><p id="satz" style="margin-top:12px;color:var(--tinte)"></p></div></div>
- <label class="feld"><span>Tempo</span><span class="regler"><input type="range" id="tempo" min="0.7" max="1.4" step="0.05"><output></output></span></label>
- <label class="feld"><span>Flughöhe</span><span class="regler"><input type="range" id="bogen" min="0.7" max="1.8" step="0.05"><output></output></span></label>
- <label class="feld"><span>Schlägerblatt</span><span class="regler"><input type="range" id="blatt" min="-20" max="20" step="1"><output></output></span></label>
  <div class="fuss"><button id="davor">Danach einfügen</button><button id="zurueck">Zurücksetzen</button><button id="weg" class="weg">Löschen</button></div>
- <details open><summary>Kamera und Bild</summary>
+ <details><summary>Kamera und Bild</summary>
  <label class="feld"><span>Kamera</span><select id="kamera"></select></label>
  <label class="feld"><span>Zeitlupe</span><select id="lupe"><option value="aus">keine, Echtzeit</option><option value="leicht">leicht am Treffpunkt</option><option value="stark">stark am Treffpunkt</option><option value="stand">fast Standbild am Treffpunkt</option></select></label>
  <label class="feld"><span>Ansicht</span><select id="ansicht"><option value="3d">3D</option><option value="beide">3D mit Tisch von oben</option><option value="2d">nur Tisch von oben</option></select></label>
@@ -91,10 +98,29 @@ progress{width:100%;height:10px;accent-color:var(--tisch)}
  <label class="feld"><span>Banden</span><input type="text" id="banden" maxlength="26"></label></details>
 </aside>
 <section id="graph"><div id="eingabe" aria-label="Schläge eingeben"><b id="etitel"></b>
-<div class="schritt" id="s1"><span>Schlag</span><div class="wahl" id="eart"></div></div><div class="schritt" id="s3"><span>Länge</span><div class="wahl" id="elaenge"></div></div><div class="schritt" id="s4"><span>Schnitt</span><div class="wahl" id="eschnitt"></div></div><div class="schritt" id="s2"><span>Platzierung</span><div class="wahl" id="eziel"></div></div>
+<div class="schritt" id="s2"><span>Wohin?</span><div class="wahl" id="eziel"></div></div><div class="schritt" id="s1"><span>Schlag (sonst automatisch)</span><div class="wahl" id="eart"></div></div><div class="schritt" id="s3"><span>Länge</span><div class="wahl" id="elaenge"></div></div><div class="schritt" id="s4"><span>Schnitt</span><div class="wahl" id="eschnitt"></div></div>
 <button id="hilfe" aria-expanded="false">Tasten</button><p id="emeldung" role="status"></p></div><div id="namen"></div><div id="bahn"></div>
-<div id="texte"><label for="text">Schnelleingabe, eine Zeile je Schlag</label><textarea id="text" spellcheck="false"></textarea><p id="textinfo"></p></div></section>
-<dialog id="tasten"><h2>Tasten</h2><dl><dt>A</dt><dd>Aufschlag</dd><dt>T K B S F</dt><dd>Topspin, Konter, Block, Schupf, Flip</dd><dt>R M V</dt><dd>Platzierung RH, Mitte, VH (oder 1, 2, 3)</dd><dt>L</dt><dd>zwischen lang und kurz wechseln, bleibt dann so stehen</dd><dt>U</dt><dd>Aufschlag mit Unterschnitt oder Oberschnitt</dd><dt>H</dt><dd>Hand wechseln</dd><dt>← →</dt><dd>anderen Schlag auswählen und ändern</dd><dt>Enter</dt><dd>am Ende weiter eingeben</dd><dt>Entf, Rücktaste</dt><dd>Schlag löschen</dd><dt>Strg + Z</dt><dd>rückgängig</dd><dt>Leertaste</dt><dd>abspielen und anhalten</dd></dl><button onclick="this.closest('dialog').close()">Schließen</button></dialog>
+<div id="texte"><label for="text">Schnelleingabe: nur wohin, z. B. rh vh mitte</label><textarea id="text" spellcheck="false"></textarea><p id="textinfo"></p></div></section>
+</div>
+<section id="uebung">
+ <div id="uwerk">
+  <h2>Übung und Trainingsplan</h2>
+  <label class="zeile"><span>Name der Übung</span><input type="text" id="utitel" maxlength="80" placeholder="z. B. Falkenberg"></label>
+  <label class="zeile"><span>Beschreibung dazu (freiwillig)</span><textarea id="unotiz" rows="3" maxlength="600"></textarea></label>
+  <button id="uin" class="haupt">Übung in den Plan übernehmen</button>
+  <p id="umeldung" class="hinweis" role="status"></p>
+  <h2>Trainingsplan</h2>
+  <label class="zeile"><span>Titel des Plans</span><input type="text" id="ptitel" maxlength="80" placeholder="z. B. Training Dienstag"></label>
+  <p id="pleer">Noch leer. Übungen oben übernehmen, Aufwärmen und anderes als freien Teil dazu.</p>
+  <ol id="pliste"></ol>
+  <div class="knoepfe"><button id="pwarm">Aufwärmen hinzufügen</button><button id="pfrei">Freien Teil hinzufügen</button></div>
+ </div>
+ <div id="uschau">
+  <div class="ukopf"><div class="wahl" id="uwas" aria-label="Was zeigen"><button data-w="uebung">Diese Übung</button><button data-w="plan">Ganzer Plan</button></div><button id="pdf" class="haupt">PDF herunterladen</button></div>
+  <div id="useiten"></div>
+ </div>
+</section>
+<dialog id="tasten"><h2>Tasten</h2><dl><dt>R M V</dt><dd>Platzierung: RH, Mitte, VH (oder 1, 2, 3). Reicht allein, der Schlag kommt dann automatisch</dd><dt>A</dt><dd>Aufschlag</dd><dt>T K B S F</dt><dd>Topspin, Konter, Block, Schupf, Flip</dd><dt>L</dt><dd>zwischen lang und kurz wechseln, bleibt dann so stehen</dd><dt>U</dt><dd>Aufschlag mit Unterschnitt oder Oberschnitt</dd><dt>H</dt><dd>Hand wechseln</dd><dt>← →</dt><dd>anderen Schlag auswählen und ändern</dd><dt>Enter</dt><dd>am Ende weiter eingeben</dd><dt>Entf, Rücktaste</dt><dd>Schlag löschen</dd><dt>Strg + Z</dt><dd>rückgängig</dd><dt>Leertaste</dt><dd>abspielen und anhalten</dd></dl><button onclick="this.closest('dialog').close()">Schließen</button></dialog>
 <dialog id="exportfenster"><h2>Video speichern</h2>
  <label class="feld"><span>Auflösung</span><select id="groesse"><option value="1080">1080p</option><option value="720">720p, geht schneller</option></select></label>
  <label class="feld"><span>Bilder/s</span><select id="fps"><option>30</option><option selected>60</option></select></label>

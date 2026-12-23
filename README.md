@@ -1,79 +1,81 @@
-# Spielzug-Studio
+# Table Tennis Drills
 
-Tischtennis-Ballwechsel Schlag für Schlag zusammenstellen, als 3D-Animation ansehen und als MP4 speichern. Läuft im Browser, ohne Server und ohne Anmeldung.
+Build table tennis drills and training plans in the browser: enter a rally, watch it in 3D, and download it as a PDF sheet or an MP4 video. No server, no sign-up, everything stays on your device. Interface in **English and German**.
 
-![Beispiel](docs/beispiel.gif)
+[Deutsche Version](README.de.md)
 
-*English: Build table tennis rallies stroke by stroke, watch them in 3D and export them as MP4. Runs entirely in the browser. The interface is in German.*
+![Example](docs/beispiel.gif)
 
-## Was es kann
+## Enter a drill in seconds
 
-- Schläge als Karten auf zwei Bahnen: oben Spieler A, unten Spieler B
-- Eingabe in zwei Schritten (Schlag, Platzierung) per Klick, Tasten oder Text
-- Aufschlag, Topspin, Konter, Block, Schupf (kurz und lang) und Flip, jeweils VH oder RH
-- Feste Regeln: Auf einen kurzen Ball geht nur Schupf oder Flip, auf Unterschnitt nur Topspin oder Schupf und so weiter. Was nicht geht, ist gesperrt oder wird rot
-- Je Schlag einstellbar: Ziel auf dem Tisch, Tempo, Flughöhe, Winkel des Schlägerblatts
-- Kamera: Regie, Drehen am Treffpunkt, Rundflug, Seite, Schräg, Hinter A, Oben, Frei
-- Zeitlupe am Treffpunkt in drei Stufen oder Echtzeit
-- 3D, 3D mit Tisch von oben oder nur der Tisch von oben
-- Video in 16:9, 9:16 und 1:1, 720p oder 1080p, 30 oder 60 Bilder pro Sekunde
-- Trikotfarben und Text auf den Banden
-
-## Eingabe mit Tasten
-
-Erst der Schlag, dann die Platzierung. `A` Aufschlag, `T` Topspin, `K` Konter, `B` Block, `S` Schupf, `F` Flip, danach `R` RH, `M` Mitte oder `V` VH. `L` schaltet zwischen lang und kurz um und bleibt dann so stehen. `U` wechselt beim Aufschlag zwischen Unterschnitt und Oberschnitt, `H` die Hand. Mit den Pfeiltasten wählt man einen Schlag zum Ändern, `Enter` geht zurück ans Ende, `Strg+Z` macht rückgängig, die Leertaste spielt ab.
-
-Beispiel nach „Neu“: `L R S L V T V` ergibt kurzer Aufschlag in die RH, langer Schupf in die VH, Topspin in die VH.
-
-## Eingabe als Text
-
-Eine Zeile je Schlag. Die Hand ergibt sich aus dem Ball davor, wenn keine angegeben ist.
+You only need to say **where the ball goes**. The first stroke is the serve, and the fitting stroke is chosen automatically. Tap backhand / middle / forehand, or type it:
 
 ```
-A: Aufschlag kurz US in RH
-B: Schupf lang in VH
-A: VH-Topspin diagonal
-B: Block parallel
+bh bh fh bh middle
 ```
 
-## Starten
+Want something else? Pick the stroke, length or spin, or write it out:
 
-Die Seite braucht einen Webserver, ein Doppelklick auf `index.html` reicht nicht.
+```
+A: Serve short backspin to BH
+B: BH push long to FH
+A: FH topspin cross-court
+B: block down the line
+```
+
+Keys in the English interface: `1` `2` `3` backhand, middle, forehand · `S` serve, `T` topspin, `D` drive, `B` block, `P` push, `F` flick · `L` long/short · `U` serve spin · `H` hand · `Ctrl+Z` undo · `Space` play.
+
+## Drill sheets and training plans
+
+- Every drill gets a sheet automatically: a description for player A and player B and table diagrams, two strokes per table
+- Collect several drills into a plan, add a warm-up or other free parts, set minutes, reorder
+- Download as PDF (A4)
+
+## 3D and video
+
+- Serve, topspin, drive, block, push (short and long) and flick, forehand or backhand
+- Fixed rules: a short ball can only be pushed or flicked, backspin only takes topspin or push, and so on
+- Per stroke: target on the table and hand (for stepping around)
+- Several camera moves, slow motion at contact, 3D or top view
+- MP4 in 16:9, 9:16 or 1:1, 720p or 1080p. Needs a browser with WebCodecs (current Chrome or Edge)
+
+## Run it
+
+The page needs a web server; double-clicking `index.html` is not enough.
 
 ```
 npx http-server -p 8080 .
 ```
 
-Dann http://localhost:8080 öffnen. Oder mit GitHub Pages: im Repository unter **Settings → Pages** als Source **GitHub Actions** wählen. Nach dem nächsten Push steht die App unter `https://NAME.github.io/REPOSITORY/`.
-
-Der Videoexport braucht einen Browser mit WebCodecs, zum Beispiel ein aktuelles Chrome oder Edge.
+Then open http://localhost:8080. With GitHub Pages: set **Settings → Pages → Source** to **GitHub Actions**.
 
 ## Tests
 
 ```
 npm test
-python3 test/browser.py http://127.0.0.1:8080/ ausgabe   # braucht playwright
+python3 test/browser.py http://127.0.0.1:8080/ out   # needs playwright
 ```
 
-`npm test` prüft Regeln, Schnelleingabe, Treffpunkte, Landepunkte, Zeitlupe und Kamerafahrten. `browser.py` klickt die Oberfläche durch und rechnet drei Videos.
+## Layout
 
-## Aufbau
-
-| Datei | Inhalt |
+| File | Content |
 |---|---|
-| `src/regeln.js` | Welcher Schlag auf welchen Ball, Schnelleingabe |
-| `src/play.js`, `src/rig.js` | Ballflug, Bewegungen, Beinarbeit |
-| `src/szene.js`, `src/halle.js` | Figuren, Tisch, Halle |
-| `src/zeit.js` | Zeitlupe |
-| `src/kamera.js` | Kamerafahrten |
-| `src/tisch2d.js` | Tisch von oben |
-| `src/export.js` | MP4 Bild für Bild |
-| `src/app.js` | Oberfläche |
+| `src/regeln.js` | Which stroke fits which ball, quick input |
+| `src/sprache.js` | German and English texts |
+| `src/blatt.js` | Drill sheets, training plan, PDF |
+| `src/app.js` | User interface |
+| `src/play.js`, `src/rig.js` | Ball flight, movement, footwork |
+| `src/szene.js`, `src/halle.js` | Players, table, hall |
+| `src/tisch2d.js` | Table from above |
+| `src/kamera.js`, `src/zeit.js` | Camera and slow motion |
+| `src/export.js` | MP4 frame by frame |
 
-## Grenzen
+Code identifiers and comments are in German.
 
-Beide Spieler sind Rechtshänder. Abwehr, Ballonabwehr und Seitschnitt fehlen noch.
+## Limits
 
-## Lizenz
+Both players are right-handed. Defensive strokes and sidespin are not covered yet.
 
-Code: MIT, siehe `LICENSE`. Fremde Teile: three.js (MIT), mp4-muxer (MIT), Schrift Barlow (OFL), Figuren und Hauttexturen auf Basis von MakeHuman (CC0). Die Lizenztexte liegen in `vendor/` und `assets/fonts/`.
+## Licence
+
+Code: MIT, see `LICENSE`. Third party: three.js (MIT), mp4-muxer (MIT), Barlow font (OFL), figures and skin textures based on MakeHuman (CC0). Licence texts are in `vendor/` and `assets/fonts/`.
